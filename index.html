@@ -12,7 +12,7 @@
       <div>
         <p class="eyebrow">Tools indeks Google</p>
         <h1>Cek URL yang ada di Google</h1>
-        <p class="lead">Masukkan domain, buka pencarian <code>site:</code>, lalu tempel hasilnya. Tools ini mengumpulkan URL yang terindeks, tanpa dobel.</p>
+        <p class="lead">Masukkan domain, buka pencarian <code>site:</code> di Google, lalu tempel hasilnya. Tools ini mengumpulkan URL yang sama seperti yang tampil di Google, tanpa dobel.</p>
       </div>
       <p class="badge">Berjalan di browser</p>
     </div>
@@ -46,15 +46,17 @@
     <section class="card">
       <h2>2. Tempel hasil Google</h2>
       <ol class="steps">
-        <li>Buka Google dari tombol di atas.</li>
-        <li>Salin hasil pencarian, atau salin daftar URL-nya.</li>
-        <li>Tempel di kotak ini, lalu klik Kumpulkan URL.</li>
+        <li>Buka Google dari tombol di atas. Acuan hasil hanya Google.</li>
+        <li>Pilih daftar hasil pencarian, lalu salin dengan Ctrl+C. Jangan hanya menyalin judul.</li>
+        <li>Tempel di kotak ini dengan Ctrl+V, atau klik Tempel dari clipboard, lalu kumpulkan URL.</li>
         <li>Ulangi untuk halaman 2, 3, dan seterusnya. Hasilnya digabung otomatis.</li>
       </ol>
+      <p class="hint">Google sering menampilkan URL terpotong seperti <code>https://enefluidtek.com › sy...</code>. Salin langsung dari halaman Google, lalu tempel dengan Ctrl+V. Tools ini membaca tautan lengkap di salinan itu. Jika hanya judul atau URL terpotong yang tertempel, tools tidak membuat URL palsu.</p>
       <label for="paste-input">Hasil yang disalin dari Google</label>
-      <textarea id="paste-input" rows="10" placeholder="Tempel di sini. Boleh berupa teks hasil Google, daftar URL, atau breadcrumb seperti enefluidtek.com › systems › reverse-osmosis"></textarea>
+      <textarea id="paste-input" rows="10" placeholder="Tempel hasil Google di sini. Boleh berupa salinan halaman hasil, daftar URL lengkap, atau tautan Google."></textarea>
       <div class="actions">
         <button type="button" id="collect-btn">Kumpulkan URL</button>
+        <button type="button" id="paste-clipboard" class="btn ghost">Tempel dari clipboard</button>
         <button type="button" id="clear-paste" class="btn ghost">Kosongkan tempelan</button>
       </div>
       <p id="status" class="status" role="status"></p>
@@ -101,7 +103,7 @@
   </main>
 
   <footer class="wrap foot">
-    <p>Google tidak mengizinkan situs lain mengambil hasil pencariannya secara otomatis. Tools ini memakai query <code>site:</code> yang sama seperti dicek manual, lalu merapikan URL-nya.</p>
+    <p>Google tidak mengizinkan situs lain mengambil hasil pencariannya secara otomatis. Tools ini memakai query <code>site:</code> yang sama seperti dicek manual di Google, lalu merapikan URL dari hasil yang Anda salin. Google adalah satu-satunya acuan.</p>
   </footer>
 
   <script src="app.js"></script>
