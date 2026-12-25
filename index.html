@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cek Indeks Google</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div>
+        <p class="eyebrow">Tools indeks Google</p>
+        <h1>Cek URL yang ada di Google</h1>
+        <p class="lead">Masukkan domain, buka pencarian <code>site:</code>, lalu tempel hasilnya. Tools ini mengumpulkan URL yang terindeks, tanpa dobel.</p>
+      </div>
+      <p class="badge">Berjalan di browser</p>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <section class="card">
+      <h2>1. Domain</h2>
+      <form id="domain-form" class="domain-form">
+        <label for="domain-input">URL atau domain situs</label>
+        <div class="row">
+          <input id="domain-input" name="domain" type="text" placeholder="contoh: https://enefluidtek.com/" autocomplete="off" required>
+          <button type="submit">Siapkan cek</button>
+        </div>
+      </form>
+      <div class="quick">
+        <span>Contoh:</span>
+        <button type="button" class="chip" data-domain="https://enefluidtek.com/">enefluidtek.com</button>
+      </div>
+      <div id="query-box" class="query-box hidden">
+        <p class="muted">Query Google</p>
+        <code id="query-text"></code>
+        <div class="actions">
+          <a id="open-google" class="btn" href="#" target="_blank" rel="noopener">Buka Google</a>
+          <button type="button" id="copy-query" class="btn ghost">Salin query</button>
+        </div>
+        <div id="page-links" class="page-links"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Tempel hasil Google</h2>
+      <ol class="steps">
+        <li>Buka Google dari tombol di atas.</li>
+        <li>Salin hasil pencarian, atau salin daftar URL-nya.</li>
+        <li>Tempel di kotak ini, lalu klik Kumpulkan URL.</li>
+        <li>Ulangi untuk halaman 2, 3, dan seterusnya. Hasilnya digabung otomatis.</li>
+      </ol>
+      <label for="paste-input">Hasil yang disalin dari Google</label>
+      <textarea id="paste-input" rows="10" placeholder="Tempel di sini. Boleh berupa teks hasil Google, daftar URL, atau breadcrumb seperti enefluidtek.com › systems › reverse-osmosis"></textarea>
+      <div class="actions">
+        <button type="button" id="collect-btn">Kumpulkan URL</button>
+        <button type="button" id="clear-paste" class="btn ghost">Kosongkan tempelan</button>
+      </div>
+      <p id="status" class="status" role="status"></p>
+    </section>
+
+    <section class="card results-card">
+      <div class="results-head">
+        <h2>3. URL terindeks</h2>
+        <p id="count-label" class="muted">Belum ada hasil</p>
+      </div>
+      <div class="actions">
+        <button type="button" id="copy-urls" class="btn ghost" disabled>Salin semua URL</button>
+        <button type="button" id="export-csv" class="btn ghost" disabled>Unduh CSV</button>
+        <button type="button" id="clear-results" class="btn ghost" disabled>Hapus hasil</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>URL</th>
+              <th>Sumber</th>
+            </tr>
+          </thead>
+          <tbody id="result-body">
+            <tr class="empty-row">
+              <td colspan="3">URL yang terkumpul akan muncul di sini.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="results-head">
+        <h2>Log</h2>
+        <button type="button" id="clear-logs" class="btn ghost">Hapus log</button>
+      </div>
+      <p class="muted">Log tetap tersimpan meskipun hasil URL dihapus.</p>
+      <ol id="log-list" class="log-list">
+        <li class="muted">Belum ada aktivitas.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Google tidak mengizinkan situs lain mengambil hasil pencariannya secara otomatis. Tools ini memakai query <code>site:</code> yang sama seperti dicek manual, lalu merapikan URL-nya.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
